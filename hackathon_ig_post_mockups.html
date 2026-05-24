@@ -1,0 +1,192 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.page { padding: 1.5rem 0; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.ntab { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); color: var(--color-text-secondary); cursor: pointer; }
+.ntab.on { background: #FBEAF0; color: #72243E; border-color: #ED93B1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; }
+.phone { width: 180px; background: #111; border-radius: 28px; padding: 6px; border: 2.5px solid #222; }
+.screen { border-radius: 22px; overflow: hidden; background: #fff; }
+.ig-header { display: flex; align-items: center; gap: 7px; padding: 8px 10px; background: #fff; border-bottom: 0.5px solid #f0f0f0; }
+.av { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fff; font-weight: 600; flex-shrink: 0; }
+.ig-name { font-size: 10px; font-weight: 600; color: #111; }
+.ig-more { margin-left: auto; font-size: 14px; color: #333; }
+.post-img { width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; padding: 14px; text-align: center; }
+.ig-actions { display: flex; align-items: center; gap: 10px; padding: 8px 10px 4px; background: #fff; }
+.ig-act-icon { font-size: 18px; color: #111; }
+.ig-save { margin-left: auto; }
+.ig-likes { font-size: 10px; font-weight: 600; color: #111; padding: 0 10px 4px; background: #fff; }
+.ig-cap { font-size: 9px; color: #111; padding: 0 10px 10px; background: #fff; line-height: 1.45; }
+.ig-cap b { font-weight: 600; }
+.post-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); text-align: center; }
+.post-meta { font-size: 11px; color: var(--color-text-secondary); text-align: center; }
+.detail { display: none; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1rem; }
+.detail.show { display: block; }
+.dl { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+.dcap { font-size: 13px; color: var(--color-text-primary); line-height: 1.7; white-space: pre-line; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; margin-bottom: 12px; }
+.dtags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dtag { font-size: 11px; padding: 3px 9px; border-radius: 20px; background: #FBEAF0; color: #72243E; }
+.dtip { font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); padding: 8px 12px; border-radius: var(--border-radius-md); border-left: 2.5px solid #ED93B1; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; line-height: 1.5; }
+.close-btn { font-size: 12px; color: var(--color-text-secondary); cursor: pointer; margin-top: 10px; display: inline-block; }
+</style>
+
+<h2 class="sr-only">Instagram post mockups for hackathon media plan — 5 posts across pre-hype, during, and after phases</h2>
+
+<div class="page">
+  <div class="nav" id="nav">
+    <div class="ntab on" data-f="all">All posts</div>
+    <div class="ntab" data-f="pre">Pre-hype</div>
+    <div class="ntab" data-f="during">During</div>
+    <div class="ntab" data-f="after">After</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="detail" id="detail"></div>
+</div>
+
+<script>
+const posts = [
+  {
+    phase: "pre",
+    phaseLabel: "Pre-hype",
+    title: "Countdown teaser",
+    format: "Reel",
+    imgBg: "#1a1a2e",
+    imgContent: `<div style="font-size:28px;font-weight:700;color:#fff;letter-spacing:-1px;line-height:1.1">72<br>HRS</div><div style="font-size:9px;color:#aaa;letter-spacing:2px;margin-top:4px">SOMETHING BIG</div><div style="font-size:9px;color:#ED93B1;letter-spacing:2px">IS COMING</div>`,
+    caption: `72 hours. Builders. 1 problem to solve.\n\nSave the date — our hackathon is almost here and we can't keep it quiet anymore.\n\n📍 [Location]\n📅 [Date]\n🔗 Register now — link in bio\n\nTag a friend who should be there 👇`,
+    hashtags: ["#Hackathon", "#Innovation", "#Tech", "#ComingSoon", "#BuildTheFuture"],
+    tip: "Dark moody background, bold white countdown typography, pink accent. Fast-cut Reel with a date reveal at the end.",
+    likes: "1,204",
+    capPreview: "<b>youraccount</b> 72 hours. Builders. 1 problem to solve. Save the date..."
+  },
+  {
+    phase: "pre",
+    phaseLabel: "Pre-hype",
+    title: "Problem reveal",
+    format: "Carousel (5 slides)",
+    imgBg: "#EEEDFE",
+    imgContent: `<div style="font-size:11px;color:#534AB7;font-weight:600;letter-spacing:1px;margin-bottom:6px">THE CHALLENGE</div><div style="font-size:22px;font-weight:700;color:#26215C;line-height:1.2">What<br>will you<br>solve?</div><div style="width:30px;height:3px;background:#7F77DD;margin-top:8px;border-radius:2px"></div>`,
+    caption: `Every great hackathon starts with a real problem.\n\nHere's what our teams will be tackling this [Date] 👇\n\nSlide 1: The problem\nSlide 2: Why it matters\nSlide 3: What we're looking for\nSlide 4: Prizes\nSlide 5: How to register\n\nReady to build? Link in bio. 🚀`,
+    hashtags: ["#HackForGood", "#Innovation", "#Hackathon", "#ProblemSolving"],
+    tip: "Clean purple palette, one bold statement per slide. Keep text minimal — let white space breathe.",
+    likes: "874",
+    capPreview: "<b>youraccount</b> Every great hackathon starts with a real problem..."
+  },
+  {
+    phase: "during",
+    phaseLabel: "During",
+    title: "BTS chaos reel",
+    format: "Reel + Stories",
+    imgBg: "#0f2027",
+    imgContent: `<div style="font-size:9px;color:#5DCAA5;letter-spacing:2px;font-weight:600">DAY 1 · HOUR 12</div><div style="font-size:18px;font-weight:700;color:#fff;line-height:1.2;margin-top:4px">Chaos.<br>Coffee.<br>Code.</div><div style="font-size:9px;color:#aaa;margin-top:6px">swipe for BTS</div>`,
+    caption: `Day [1/2]. Hour [12]. Teams are deep in it.\n\nCode. Coffee. Big ideas. No sleep. ☕💻\n\nSwipe to see what's happening on the floor — it's getting real.\n\nStay tuned for the winner announcement 🏆`,
+    hashtags: ["#HackathonLife", "#BTS", "#BuildingInPublic", "#TechCommunity"],
+    tip: "Raw, candid shots. Time-lapses. Clips of teams at whiteboards. Dark and energetic — NOT polished.",
+    likes: "2,341",
+    capPreview: "<b>youraccount</b> Day 1. Hour 12. Teams are deep in it..."
+  },
+  {
+    phase: "after",
+    phaseLabel: "After",
+    title: "Winners highlight",
+    format: "Carousel",
+    imgBg: "#FFF8E7",
+    imgContent: `<div style="font-size:26px">🏆</div><div style="font-size:14px;font-weight:700;color:#412402;margin-top:4px">And the<br>winners are...</div><div style="font-size:9px;color:#854F0B;margin-top:6px;letter-spacing:1px">SWIPE TO SEE</div>`,
+    caption: `We asked teams to solve [Problem].\n\nWe didn't expect THIS.\n\n🥇 [Team Name] — [Description]\n🥈 [Team Name] — [Description]\n🥉 [Team Name] — [Description]\n\nEvery team showed up. Every team delivered. So proud of all of you. 🙌\n\nSwipe to see their stories →`,
+    hashtags: ["#HackathonWinners", "#Innovation", "#ProudMoment", "#TechCommunity"],
+    tip: "Slide 1: team photo. Slide 2: screenshot of their product. Slide 3: quote from the winning team.",
+    likes: "3,892",
+    capPreview: "<b>youraccount</b> We asked teams to solve [Problem]. We didn't expect THIS..."
+  },
+  {
+    phase: "after",
+    phaseLabel: "After",
+    title: "48h recap reel",
+    format: "Mini-documentary Reel",
+    imgBg: "#E1F5EE",
+    imgContent: `<div style="font-size:9px;color:#0F6E56;letter-spacing:2px;font-weight:600">OFFICIAL RECAP</div><div style="font-size:18px;font-weight:700;color:#04342C;line-height:1.2;margin-top:4px">48 hours.<br>[X] teams.<br>1 mission.</div>`,
+    caption: `[Hackathon Name] is officially a wrap. 🎬\n\nHere's what [X] teams, [X] hours, and a lot of coffee produced.\n\nThank you to every builder, mentor, and supporter who made this happen.\n\nWe'll be back. Bigger. Better. 🙏\n\nSave this to remember the moment. ❤️`,
+    hashtags: ["#Hackathon", "#HackathonRecap", "#BuildMore", "#Community"],
+    tip: "30–60 sec Reel. Montage of BTS clips + winner celebration + team interview snippets. Upbeat music.",
+    likes: "4,110",
+    capPreview: "<b>youraccount</b> [Hackathon Name] is officially a wrap. 🎬"
+  }
+];
+
+let filter = "all";
+let activeIdx = null;
+
+function buildPhone(p, idx) {
+  return `
+    <div class="phone-wrap" data-idx="${idx}">
+      <div class="phone">
+        <div class="screen">
+          <div class="ig-header">
+            <div class="av">YA</div>
+            <span class="ig-name">youraccount</span>
+            <span class="ig-more">···</span>
+          </div>
+          <div class="post-img" style="background:${p.imgBg}">${p.imgContent}</div>
+          <div style="background:#fff">
+            <div class="ig-actions">
+              <i class="ti ti-heart ig-act-icon" aria-hidden="true"></i>
+              <i class="ti ti-message-circle ig-act-icon" aria-hidden="true"></i>
+              <i class="ti ti-send ig-act-icon" aria-hidden="true"></i>
+              <i class="ti ti-bookmark ig-act-icon ig-save" aria-hidden="true"></i>
+            </div>
+            <div class="ig-likes">${p.likes} likes</div>
+            <div class="ig-cap">${p.capPreview}</div>
+          </div>
+        </div>
+      </div>
+      <div class="post-title">${p.title}</div>
+      <div class="post-meta">${p.phaseLabel} · ${p.format}</div>
+    </div>
+  `;
+}
+
+function render() {
+  const grid = document.getElementById("grid");
+  const det = document.getElementById("detail");
+  const filtered = filter === "all" ? posts : posts.filter(p => p.phase === filter);
+  grid.innerHTML = filtered.map((p, i) => buildPhone(p, posts.indexOf(p))).join("");
+  det.classList.remove("show");
+  det.innerHTML = "";
+  activeIdx = null;
+
+  grid.querySelectorAll(".phone-wrap").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = parseInt(el.dataset.idx);
+      const p = posts[idx];
+      det.classList.add("show");
+      det.innerHTML = `
+        <div class="dl">Caption</div>
+        <div class="dcap">${p.caption}</div>
+        <div class="dl">Hashtags</div>
+        <div class="dtags">${p.hashtags.map(h=>`<span class="dtag">${h}</span>`).join("")}</div>
+        <div class="dl">Visual direction</div>
+        <div class="dtip">${p.tip}</div>
+        <span class="close-btn" id="closeBtn">Close ↑</span>
+      `;
+      det.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("closeBtn").addEventListener("click", () => {
+        det.classList.remove("show");
+        det.innerHTML = "";
+      });
+    });
+  });
+}
+
+document.getElementById("nav").addEventListener("click", e => {
+  const tab = e.target.closest(".ntab");
+  if (!tab) return;
+  filter = tab.dataset.f;
+  document.querySelectorAll(".ntab").forEach(t => t.classList.remove("on"));
+  tab.classList.add("on");
+  render();
+});
+
+render();
+</script>
